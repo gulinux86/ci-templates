@@ -83,11 +83,12 @@ jobs:
       gitops-app-private-key: ${{ secrets.GITOPS_APP_PRIVATE_KEY }}
 ```
 
-The application must already be onboarded — `apps/<app>/values.yaml` in app-gitops and
-its tenant in platform-gitops. The workflow refuses to invent a values file: a first
-push before onboarding builds and pushes the image, then fails at the pull request with
-"onboard the application there first". Onboard with that image's digest, and every
-push after opens the release pull request.
+The workflow never invents a values file. A push before the application is onboarded
+(`apps/<app>/values.yaml` in app-gitops, its tenant in platform-gitops) builds and
+pushes the image, leaves it as the artifact `release-image`, and stops with a warning
+instead of a pull request. That is how a new application starts: platform-gitops'
+`onboard-app` creates the repository, waits for this first build, and writes the
+values file with that image. Every push after opens the release pull request.
 
 **What it decides, and why:**
 
