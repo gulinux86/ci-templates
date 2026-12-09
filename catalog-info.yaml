@@ -1,0 +1,12 @@
+# This repository in the platform's catalog (Backstage, GitHub discovery).
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: ci-templates
+  description: "Reusable workflows and composite actions: service-release builds, scans and releases every service."
+  annotations:
+    github.com/project-slug: gulinux86/ci-templates
+spec:
+  type: library
+  owner: platform
+  lifecycle: production
