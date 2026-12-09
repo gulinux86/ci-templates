@@ -6,7 +6,13 @@ metadata:
   description: "Reusable workflows and composite actions: service-release builds, scans and releases every service."
   annotations:
     github.com/project-slug: gulinux86/ci-templates
+    backstage.io/techdocs-ref: dir:.
+  links:
+    - url: https://github.com/gulinux86/ci-templates/actions
+      title: GitHub Actions
+      icon: github
 spec:
   type: library
   owner: platform
   lifecycle: production
+  system: platform
