@@ -1,5 +1,7 @@
 # ci-templates
 
+[Português](README.pt.md) · English
+
 Shared GitHub Actions building blocks: Terraform on AWS, and releasing a service to
 the EKS platform.
 
