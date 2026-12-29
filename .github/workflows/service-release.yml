@@ -42,7 +42,8 @@ on:
       app:
         description: >-
           The application's name in app-gitops (apps/<app>/) and in the platform's
-          tenant registry. Also its ECR repository, apps/<app>.
+          tenant registry. Also its ECR repository, apps/<app>. Must be the calling
+          repository's name.
         type: string
         required: true
       service:
@@ -134,6 +135,10 @@ jobs:
           set -euo pipefail
           NAME_RE='^[a-z0-9]([a-z0-9-]*[a-z0-9])?$'
           [[ "$APP" =~ $NAME_RE ]] || { echo "::error::app '$APP' must be lowercase letters, digits and hyphens"; exit 1; }
+          # One push role serves every application, and its trust policy admits only
+          # this workflow (eks-terraform bootstrap/ecr.tf). This line is what then
+          # keeps a repository to its own images. GITHUB_REPOSITORY is the caller's.
+          [ "$APP" = "${GITHUB_REPOSITORY#*/}" ] || { echo "::error::app '$APP' must be this repository's name, '${GITHUB_REPOSITORY#*/}'"; exit 1; }
           if [ -n "$SERVICE" ]; then
             [[ "$SERVICE" =~ $NAME_RE ]] || { echo "::error::service '$SERVICE' must be lowercase letters, digits and hyphens"; exit 1; }
             REPOSITORY="apps/$APP/$SERVICE"
